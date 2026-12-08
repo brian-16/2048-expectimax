@@ -3,20 +3,29 @@ from math import log2
 
 SIZE = 4
 
-# Weights to tune later
 WEIGHTS = {
     'empties':      2.7,
-    'smoothness':   -0.1,
     'monotonicity': 1.0,
-    'max_corner':   1.0,
-    'merge_potential': 0.5,
+    'smoothness':   0.1,
+    'max_tile':     1.0,
+    'snake':        1.0,
 }
+
+# Standard 2048 snake matrix — rewards big tiles in top-left, snakes around
+SNAKE_MATRIX = (
+    (15, 14, 13, 12),
+    ( 8,  9, 10, 11),
+    ( 7,  6,  5,  4),
+    ( 0,  1,  2,  3),
+)
+
 
 def _empty_count(board):
     return sum(1 for row in board for v in row if v == 0)
 
+
 def _smoothness(board):
-    """Penalize adjacent tiles with different values."""
+    """Reward adjacent tiles with similar values."""
     s = 0
     for r in range(SIZE):
         for c in range(SIZE):
@@ -29,8 +38,9 @@ def _smoothness(board):
                     s -= abs(v - log2(board[nr][nc]))
     return s
 
+
 def _monotonicity(board):
-    """Reward rows/cols sorted in one direction (helps keep tiles aligned)."""
+    """Sum of decreases along each row and column (snake-friendly)."""
     totals = [0, 0, 0, 0]
     for r in range(SIZE):
         for c in range(SIZE - 1):
@@ -46,29 +56,26 @@ def _monotonicity(board):
                 else:     totals[3] += log2(b) - log2(a)
     return max(totals[0], totals[1]) + max(totals[2], totals[3])
 
-def _corner_bonus(board):
-    """Reward the max tile being in a corner."""
-    m = max(max(row) for row in board)
-    corners = [board[0][0], board[0][3], board[3][0], board[3][3]]
-    return 1.0 if m in corners else 0.0
 
-def _merge_potential(board):
-    """Count adjacent equal pairs — they can merge later."""
-    count = 0
-    for r in range(SIZE):
-        for c in range(SIZE):
-            v = board[r][c]
-            if v == 0: continue
-            if c + 1 < SIZE and board[r][c + 1] == v: count += 1
-            if r + 1 < SIZE and board[r + 1][c] == v: count += 1
-    return count
+def _max_tile_log(board):
+    """log2 of the max tile — higher is better."""
+    return log2(max(max(row) for row in board))
+
+
+def _snake_score(board):
+    """Weighted sum using the snake matrix. Rewards snake-shaped layouts."""
+    return sum(
+        SNAKE_MATRIX[r][c] * board[r][c]
+        for r in range(SIZE) for c in range(SIZE)
+    )
+
 
 def evaluate(board):
     """Higher = better board state."""
     return (
-        WEIGHTS['empties']          * _empty_count(board) +
-        WEIGHTS['smoothness']       * _smoothness(board) +
-        WEIGHTS['monotonicity']     * _monotonicity(board) +
-        WEIGHTS['max_corner']       * _corner_bonus(board) +
-        WEIGHTS['merge_potential']  * _merge_potential(board)
+        WEIGHTS['empties']      * _empty_count(board) +
+        WEIGHTS['monotonicity'] * _monotonicity(board) +
+        WEIGHTS['smoothness']   * _smoothness(board) +
+        WEIGHTS['max_tile']     * _max_tile_log(board) +
+        WEIGHTS['snake']        * _snake_score(board)
     )
