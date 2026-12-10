@@ -13,7 +13,6 @@ def play(agent='expectimax', depth=3, verbose=False):
     
     while not is_game_over(board):
         if verbose:
-            # Pass first_turn so it only clears the screen once
             render(board, score=max_tile(board), moves=moves, first_render=first_turn)
             first_turn = False
             time.sleep(0.15) 

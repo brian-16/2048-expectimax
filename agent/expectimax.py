@@ -27,7 +27,7 @@ def _max_node(board, depth):
         return evaluate(board)
     moves = legal_moves(board)
     if not moves:
-        return evaluate(board) - 10_000  # losing is bad
+        return evaluate(board) - 10_000 
     return max(_chance_node(new_board, depth) for _, new_board in moves)
 
 def _chance_node(board, depth):

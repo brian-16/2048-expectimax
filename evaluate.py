@@ -11,7 +11,6 @@ def play_one_game(agent_type, depth=3):
     board = add_random_tile(add_random_tile(new_board()))
     moves = 0
     
-    # Clear cache per game so memory doesn't balloon
     if agent_type == 'expectimax':
         clear_cache()
 

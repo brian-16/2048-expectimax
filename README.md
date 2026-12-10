@@ -1,43 +1,41 @@
-# 2048-expectimax
-Expectimax agent for 2048
-Team: Brian Nguyen, Darren Nguyen, Nick Maddi
+# CPSC 481 - Final Project: 2048 Expectimax AI
+**Team Members:** Brian Nguyen, Darren Nguyen, Nick Maddi
 
-1. SYSTEM REQUIREMENTS
-------------------------------------------------------
-- OS: Windows, macOS, or Linux
-- Language: Python 3.10+ (Tested on Python 3.15)
-- Libraries: numpy, matplotlib, pytest, pandas
+## 1. System Requirements
+*   **Operating System:** Windows, macOS, or Linux
+*   **Language:** Python 3.9 or higher (Tested on Python 3.15)
+*   **Frameworks/Libraries:** Tkinter (built-in), numpy, matplotlib, pandas, pytest
 
-2. INSTALLATION INSTRUCTIONS
-------------------------------------------------------
-1. Open a terminal and navigate to the project folder.
-2. Create a virtual environment:
-   Windows: python -m venv .venv
-   Mac/Linux: python3 -m venv .venv
-3. Activate the environment:
-   Windows: .\.venv\Scripts\Activate.ps1
-   Mac/Linux: source .venv/bin/activate
-4. Install dependencies:
-   pip install -r requirements.txt
-   (If requirements.txt fails, run: pip install numpy matplotlib pytest pandas)
+## 2. Installation Instructions
 
-3. HOW TO RUN THE APPLICATION
-------------------------------------------------------
-To run a single game with the AI and see the final score:
-  python main.py --agent expectimax --depth 3
+**Step 1:** Open your terminal (Command Prompt, PowerShell, or Terminal).
 
-To watch the AI play visually in the terminal:
-  python main.py --agent expectimax --depth 3 -v
+**Step 2:** Navigate into the project folder. For example:
+    cd path/to/your/extracted/folder
 
-To run the baseline Greedy agent:
-  python main.py --agent greedy
+**Step 3:** Create a virtual environment (optional but recommended):
+    Windows: python -m venv .venv
+    Mac/Linux: python3 -m venv .venv
 
-4. EVALUATION (How to reproduce the report data)
-------------------------------------------------------
-To run the 30 game benchmark and generate data/results.csv:
-  python evaluate.py
+**Step 4:** Activate the virtual environment:
+    Windows (PowerShell): .\.venv\Scripts\Activate.ps1
+    Windows (CMD): .\.venv\Scripts\activate.bat
+    Mac/Linux: source .venv/bin/activate
 
-To generate the comparison graphs from the CSV:
-  python data/plot_results.py
+**Step 5:** Install the required dependencies:
+    pip install -r requirements.txt
+    (If requirements.txt is missing, run: pip install numpy matplotlib pandas pytest)
 
-No login needed
+## 3. Running the Application
+
+To launch the graphical user interface (GUI) and watch the AI play:
+    python gui.py
+
+To run the terminal version of the game:
+    python main.py --agent expectimax --depth 3
+
+To run the 30-game evaluation benchmark (generates data for the report):
+    python evaluate.py
+
+## 4. Credentials or Test Accounts
+Not applicable. This application does not require any login, credentials, or network setup. It runs entirely locally.
